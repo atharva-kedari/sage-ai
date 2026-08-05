@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+  <header class="chat-topbar d-flex align-items-center justify-content-between px-3">
+    <div class="d-flex align-items-center gap-2">
+      <a href="{{ url_for('chat_page') }}" class="btn btn-sm btn-outline-secondary">
+        {{ icon('arrow-left') }} <span class="d-none d-sm-inline">Back to Chat</span>
+      </a>
+      <span class="fw-semibold">Reporting &amp; Analytics</span>
+    </div>
+  </header>
+
+  <div class="container-fluid py-4 px-3 px-md-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card card border-0 shadow-sm h-100">
+          <div class="card-body">
+            {{ icon('chat-square-text', 'stat-icon') }}
+            <div class="stat-value" id="statConversations">0</div>
+            <div class="stat-label">Conversations</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card card border-0 shadow-sm h-100">
+          <div class="card-body">
+            {{ icon('envelope-paper', 'stat-icon') }}
+            <div class="stat-value" id="statMessages">0</div>
+            <div class="stat-label">Total Messages</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card card border-0 shadow-sm h-100">
+          <div class="card-body">
+            {{ icon('person', 'stat-icon') }}
+            <div class="stat-value" id="statUserMessages">0</div>
+            <div class="stat-label">Your Messages</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card card border-0 shadow-sm h-100">
+          <div class="card-body">
+            {{ icon('graph-up', 'stat-icon') }}
+            <div class="stat-value" id="statAvg">0</div>
+            <div class="stat-label">Avg / Conversation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 fw-bold mb-3">Messages sent in the last 7 days</h2>
+        <div class="chart-container">
+          <canvas id="messagesChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

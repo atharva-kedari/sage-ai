@@ -1,0 +1,623 @@
+/* =========================================================
+   Sage — App shell styles
+   Same token system as landing.css (kept in sync manually
+   since the two stylesheets are never loaded on the same page)
+   ========================================================= */
+:root {
+  --ink-950: #0F1E1C;
+  --ink-800: #16302C;
+  --ink-700: #1E3B36;
+  --paper: #F3F5F3;
+  --paper-raised: #FFFFFF;
+  --mist: #E3E8E5;
+  --slate: #55635F;
+  --spark: #EAA23F;
+  --spark-deep: #C9791E;
+  --spark-light: #F8D48A;
+
+  --danger: #C24444;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --sidebar-width: 280px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink-950: #EDEFED;
+    --paper: #000000;
+    --paper-raised: #121212;
+    --mist: #2A2A2A;
+    --slate: #9AA8A3;
+    --danger: #E27272;
+  }
+}
+
+html[data-theme="dark"] {
+  --ink-950: #EDEFED;
+  --paper: #000000;
+  --paper-raised: #121212;
+  --mist: #2A2A2A;
+  --slate: #9AA8A3;
+  --danger: #E27272;
+}
+html[data-theme="light"] {
+  --ink-950: #0F1E1C;
+  --paper: #F3F5F3;
+  --paper-raised: #FFFFFF;
+  --mist: #E3E8E5;
+  --slate: #55635F;
+  --danger: #C24444;
+}
+
+.settings-logo-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--mist);
+  background-color: var(--paper-raised);
+}
+
+.logo-picker {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.logo-picker-actions {
+  min-width: 0;
+}
+
+.crop-stage {
+  width: 100%;
+  max-height: 360px;
+  overflow: hidden;
+  background-color: var(--ink-950);
+  border-radius: var(--radius-sm);
+}
+
+.crop-stage img {
+  display: block;
+  max-width: 100%;
+}
+
+* { box-sizing: border-box; }
+
+.form-text { color: var(--slate); }
+
+/* Every internally-scrolling panel (sidebar, chat, settings, dashboard,
+   auth pages) sets overflow-y: auto so only that panel scrolls, not the
+   whole page. Without this, iOS Safari scroll can stutter and stop short
+   of the true bottom instead of scrolling smoothly all the way - this is
+   what fixes it. */
+.auth-wrapper,
+.sidebar,
+.sidebar-list,
+.chat-messages,
+.dashboard-wrapper,
+.settings-wrapper {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  background-color: var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink-950);
+  height: 100vh;
+  height: 100dvh; /* fixed 100vh is taller than the visible area on mobile
+                     browsers whenever the address bar is showing, which
+                     clipped the composer off the bottom of the screen;
+                     100dvh tracks the actual visible viewport instead */
+  margin: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; }
+
+h1, h2, h3, h4, h5, .fw-bold, .fw-semibold {
+  font-family: var(--font-display);
+}
+
+/* ---------- Bootstrap overrides ---------- */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.btn-primary {
+  background-color: var(--spark);
+  border-color: var(--spark);
+  color: var(--ink-950);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--spark-deep);
+  border-color: var(--spark-deep);
+  color: var(--paper);
+}
+.btn-secondary {
+  background-color: var(--mist);
+  border-color: var(--mist);
+  color: var(--ink-950);
+}
+.btn-outline-secondary {
+  border-color: var(--mist);
+  color: var(--slate);
+}
+.btn-outline-secondary:hover {
+  background-color: var(--ink-950);
+  border-color: var(--ink-950);
+  color: var(--paper);
+}
+.btn-outline-danger { border-color: var(--mist); color: var(--danger); }
+.btn-outline-danger:hover { background-color: var(--danger); border-color: var(--danger); }
+.btn-link { color: var(--slate); }
+.btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--spark-deep);
+  outline-offset: 2px;
+}
+
+.form-control {
+  border-radius: var(--radius-sm);
+  border-color: var(--mist);
+  font-size: 0.95rem;
+  background-color: var(--paper-raised);
+  color: var(--ink-950);
+}
+.form-control:focus {
+  border-color: var(--spark);
+  box-shadow: 0 0 0 0.2rem rgba(234, 162, 63, 0.18);
+  background-color: var(--paper-raised);
+  color: var(--ink-950);
+}
+
+.modal-content {
+  border-radius: var(--radius-md);
+  border: none;
+  background-color: var(--paper-raised);
+  color: var(--ink-950);
+}
+.modal-header { border-bottom-color: var(--mist); }
+.modal-footer { border-top-color: var(--mist); }
+
+.alert-danger {
+  background-color: #FBEAEA;
+  border-color: #F2D0D0;
+  color: #8C2E2E;
+  border-radius: var(--radius-sm);
+}
+@media (prefers-color-scheme: dark) {
+  .alert-danger {
+    background-color: #3A1E1E;
+    border-color: #5C2B2B;
+    color: #F2B8B8;
+  }
+}
+
+.offcanvas {
+  background-color: var(--paper);
+  color: var(--ink-950);
+}
+
+/* ---------- Icons ---------- */
+.brand-logo { width: 56px; height: 56px; object-fit: contain; }
+.sidebar-logo { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
+.icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+.stat-icon { width: 1.5rem; height: 1.5rem; color: var(--spark-deep); display: block; margin-bottom: 0.5rem; }
+
+/* =========================================================
+   AUTH PAGES
+   ========================================================= */
+.auth-wrapper {
+  height: 100vh;
+  height: 100dvh;
+  padding: max(1.5rem, var(--safe-top)) 1.5rem max(1.5rem, var(--safe-bottom));
+  overflow-y: auto;
+  background:
+    radial-gradient(80% 60% at 15% 0%, rgba(234,162,63,0.10) 0%, rgba(234,162,63,0) 60%),
+    var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--mist);
+  box-shadow: 0 24px 60px -30px rgba(15,30,28,0.28);
+  background-color: var(--paper-raised);
+  color: var(--ink-950);
+}
+.auth-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  margin: 0 auto 1rem;
+  display: block;
+}
+.auth-card h1, .auth-card .h4 {
+  font-size: 1.4rem;
+  text-align: center;
+}
+.auth-subtitle {
+  text-align: center;
+  color: var(--slate);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.auth-switch {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--slate);
+}
+.auth-switch a { color: var(--spark-deep); font-weight: 600; }
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--slate);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.auth-back:hover { color: var(--ink-950); }
+.auth-forgot-link { color: var(--spark-deep); font-weight: 600; }
+
+/* ---------- Password show/hide toggle (injected next to every
+   password input by common.js) ---------- */
+.password-field-wrapper { position: relative; }
+.password-field-wrapper .form-control { padding-right: 2.6rem; }
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--slate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.password-toggle-btn:hover { background: var(--mist); color: var(--ink-950); }
+.password-toggle-btn:focus-visible {
+  outline: 2px solid var(--spark-deep);
+  outline-offset: 1px;
+}
+
+/* =========================================================
+   APP SHELL
+   ========================================================= */
+.app-shell { height: 100vh; height: 100dvh; width: 100%; }
+
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: var(--paper-raised);
+  border-right: 1px solid var(--mist);
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding-top: var(--safe-top);
+}
+
+.sidebar-offcanvas {
+  width: min(85vw, 320px);
+  padding-top: var(--safe-top);
+}
+
+.sidebar-header { border-bottom: 1px solid var(--mist); }
+.sidebar-header span { font-family: var(--font-display); font-size: 1.05rem; }
+
+.sidebar-list { overflow-y: auto; }
+
+.conversation-item {
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 2px 8px;
+  transition: background-color 0.15s ease;
+}
+.conversation-item:hover { background-color: var(--paper); }
+.conversation-item.active {
+  background-color: #FBF0DF;
+  font-weight: 600;
+}
+.conversation-item.active .conv-title { color: var(--spark-deep); }
+.conv-title { max-width: 160px; font-size: 0.9rem; }
+.conv-actions button { font-size: 0.85rem; }
+.conv-actions .btn-link { color: var(--slate); }
+.conv-actions .btn-link:hover { color: var(--ink-950); }
+
+.sidebar-footer { border-top: 1px solid var(--mist); }
+
+/* =========================================================
+   CHAT MAIN
+   ========================================================= */
+.chat-main {
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--paper-raised);
+  min-width: 0;
+}
+
+.chat-topbar {
+  min-height: 56px;
+  border-bottom: 1px solid var(--mist);
+  padding-top: var(--safe-top);
+  height: calc(56px + var(--safe-top));
+}
+#currentConversationTitle { font-family: var(--font-display); }
+
+.chat-messages {
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.empty-state { margin: auto; padding: 2rem; }
+.empty-state-mark { width: 56px; height: 56px; margin: 0 auto; opacity: 0.9; }
+
+.message-row { display: flex; gap: 0.6rem; max-width: 100%; }
+.message-row.user { flex-direction: row-reverse; }
+.message-col { display: flex; flex-direction: column; min-width: 0; }
+.message-row.user .message-col { align-items: flex-end; }
+.message-row.assistant .message-col { align-items: flex-start; }
+
+.message-avatar {
+  width: 30px; height: 30px; min-width: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.message-avatar.user { background-color: var(--ink-950); overflow: hidden; }
+.message-avatar.user img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.message-avatar.assistant { background-color: var(--ink-950); overflow: hidden; }
+.message-avatar.assistant img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.message-bubble {
+  width: max-content;
+  max-width: min(75vw, 560px);
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+.message-row.user .message-bubble {
+  background-color: var(--spark);
+  color: var(--ink-950);
+  border-bottom-right-radius: 4px;
+  white-space: pre-wrap;
+}
+.message-row.assistant .message-bubble {
+  background-color: var(--paper-raised);
+  border: 1px solid var(--mist);
+  color: var(--ink-950);
+  border-bottom-left-radius: 4px;
+}
+.message-time {
+  font-size: 0.7rem;
+  color: var(--slate);
+  margin-top: 4px;
+  padding: 0 2px;
+}
+
+/* ---------- Markdown content inside assistant replies ---------- */
+.markdown-content > *:first-child { margin-top: 0; }
+.markdown-content > *:last-child { margin-bottom: 0; }
+.markdown-content p { margin: 0 0 0.6em; }
+.markdown-content ul, .markdown-content ol { margin: 0 0 0.6em; padding-left: 1.3em; }
+.markdown-content li { margin-bottom: 0.2em; }
+.markdown-content a { color: var(--spark-deep); text-decoration: underline; }
+.markdown-content strong { font-weight: 700; }
+.markdown-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--mist);
+  padding: 0.1em 0.4em;
+  border-radius: 5px;
+}
+.markdown-content pre {
+  background: var(--ink-950);
+  color: #E7EEEC;
+  padding: 0.8em 1em;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 0 0 0.6em;
+}
+.markdown-content pre code { background: none; padding: 0; color: inherit; font-size: 0.82rem; line-height: 1.5; }
+.markdown-content blockquote {
+  margin: 0 0 0.6em;
+  padding-left: 0.8em;
+  border-left: 3px solid var(--spark);
+  color: var(--slate);
+}
+
+/* ---------- Per-message actions: copy / regenerate / feedback ---------- */
+.message-actions { display: flex; gap: 2px; margin-top: 5px; padding: 0 2px; }
+.msg-action-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px; border: none;
+  background: transparent; color: var(--slate); font-size: 0.85rem; cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.msg-action-btn:hover { background: var(--mist); color: var(--ink-950); }
+.msg-action-btn.copied { color: var(--spark-deep); }
+.msg-action-btn.feedback-up.active { color: #2F7A4F; }
+.msg-action-btn.feedback-down.active { color: var(--danger); }
+
+/* ---------- Typing indicator ---------- */
+.typing-indicator .message-bubble { display: flex; gap: 5px; align-items: center; padding: 0.8rem 1rem; }
+.typing-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--spark-deep), var(--spark-light));
+  animation: blink 1.4s infinite both;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .typing-dot { animation: none; opacity: 0.75; } }
+
+/* ---------- Suggested follow-ups ---------- */
+.suggestions-box { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0.75rem; }
+.suggestion-chip {
+  font-family: var(--font-body); font-size: 0.84rem; font-weight: 500;
+  background: var(--paper-raised); border: 1px solid var(--mist); color: var(--ink-950);
+  border-radius: 999px; padding: 0.42rem 0.9rem; cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+/* Hover/active background is a fixed light cream regardless of theme, so
+   the text color on top of it must also be fixed (not the theme-aware
+   --ink-950, which turns near-white in dark mode and becomes unreadable
+   against this light chip). --ink-800 isn't overridden by dark mode,
+   same trick already used for .conversation-item.active above. */
+.suggestion-chip:hover {
+  border-color: var(--spark);
+  background: #FBF0DF;
+  color: var(--ink-800);
+  transform: translateY(-1px);
+}
+.suggestion-chip:active {
+  border-color: var(--spark);
+  background: #FBF0DF;
+  color: var(--ink-800);
+  transform: translateY(0);
+}
+.suggestion-chip:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+/* ---------- Composer ---------- */
+.chat-composer {
+  margin: 0 0.75rem max(0.75rem, var(--safe-bottom));
+}
+#messageInput { resize: none; max-height: 140px; font-size: 1rem; }
+.send-btn {
+  width: 44px; height: 44px; min-width: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.send-btn:disabled { opacity: 0.5; }
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+.dashboard-wrapper { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); }
+.settings-wrapper { height: 100vh; height: 100dvh; overflow-y: auto; padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); }
+.dashboard-topbar { border-bottom: 1px solid var(--mist); background: var(--paper-raised); }
+.dashboard-wrapper .card {
+  background-color: var(--paper-raised);
+  color: var(--ink-950);
+}
+.stat-card { border-radius: var(--radius-md); border: 1px solid var(--mist); }
+.stat-value { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.stat-label { font-size: 0.85rem; color: var(--slate); }
+.chart-container { position: relative; height: 320px; width: 100%; margin-top: 12px; }
+.dashboard-card { border-radius: var(--radius-md); border: 1px solid var(--mist); }
+
+/* =========================================================
+   DARK MODE TEXT FIXES
+   Bootstrap's .text-muted / placeholder colors are fixed
+   grays that don't respond to our --slate token, so they
+   go near-invisible on the black dark-mode background.
+   Force them to track --slate explicitly.
+   ========================================================= */
+.text-muted,
+#currentConversationTitle,
+.conv-title,
+.sidebar-footer .text-muted {
+  color: var(--slate) !important;
+}
+
+#messageInput::placeholder,
+.form-control::placeholder {
+  color: var(--slate) !important;
+  opacity: 1;
+}
+
+#emptyState p {
+  color: var(--slate) !important;
+}
+
+/* ---------- Composer: thin, low-profile pill, button flush inside ---------- */
+.chat-composer {
+  border: 1px solid var(--spark);
+  border-radius: 999px;
+  background-color: var(--paper-raised);
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  min-height: 44px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.chat-composer:focus-within {
+  border-color: var(--spark-deep);
+  box-shadow: 0 0 0 2px rgba(234, 162, 63, 0.14);
+}
+#messageInput {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0.35rem 0;
+  min-height: 0;
+}
+.send-btn {
+  width: 36px; height: 36px; min-width: 36px;
+  background-color: var(--spark);
+  border-color: var(--spark);
+}
+.send-btn:hover:not(:disabled) {
+  background-color: var(--spark-deep);
+  border-color: var(--spark-deep);
+}
+
+/* =========================================================
+   RESPONSIVE TWEAKS
+   ========================================================= */
+@media (max-width: 991.98px) { .message-bubble { max-width: 85vw; } }
+@media (min-width: 1400px) { .chat-messages { padding-left: 3rem; padding-right: 3rem; } }
+
+@media (display-mode: standalone) {
+  .sidebar { padding-left: var(--safe-left); }
+  .chat-topbar { padding-left: max(1rem, var(--safe-left)); padding-right: max(1rem, var(--safe-right)); }
+}
+
+/* ---------- Touch responsiveness ----------
+   Buttons/chips only had :hover feedback, which never fires on touch, so
+   taps on mobile felt like they weren't registering. touch-action removes
+   the ~300ms tap delay some mobile browsers still apply; the :active
+   rules give an instant visual response to a tap, same as :hover gives
+   on desktop. */
+.btn, .msg-action-btn, .suggestion-chip, .conversation-item,
+.conv-actions button, .send-btn, #newChatBtn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { filter: brightness(0.95); }
+.conversation-item:active { background-color: var(--paper); }
+.msg-action-btn:active { background: var(--mist); color: var(--ink-950); }
+
+/* iOS Safari zooms the page in on focus if an input's font-size is under
+   16px; every text input here already uses >=0.9rem (>=14.4px) except
+   none critically small, but pin it explicitly for form controls used on
+   auth/settings forms so mobile keyboards never trigger an unwanted zoom. */
+@media (max-width: 480px) {
+  .form-control, .form-select { font-size: 16px; }
+}

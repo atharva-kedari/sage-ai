@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Log in - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div style="width:100%;max-width:420px;">
+    <a href="{{ url_for('index') }}" class="auth-back">{{ icon('arrow-left') }} Back to {{ app_name }}</a>
+    <div class="auth-card card shadow-sm border-0">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <img src="{{ url_for('static', filename='img/icon.svg') }}" alt="" class="auth-badge">
+          <h1 class="h4 fw-bold mb-1">Welcome back</h1>
+          <p class="auth-subtitle mb-0">Log in to continue your conversations</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('login') }}" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" name="email" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+            <div class="text-end mt-2">
+              <a href="{{ url_for('forgot_password') }}" class="auth-forgot-link small">Forgot password?</a>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Log in</button>
+        </form>
+
+        <p class="auth-switch mt-4 mb-0">
+          Don't have an account? <a href="{{ url_for('register') }}">Sign up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

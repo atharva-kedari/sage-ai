@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div style="width:100%;max-width:420px;" class="text-center">
+    <h1 class="h2 fw-bold mb-2">{{ code }}</h1>
+    <p class="auth-subtitle mb-4">{{ message }}</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Go home</a>
+  </div>
+</div>
+{% endblock %}

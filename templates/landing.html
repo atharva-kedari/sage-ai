@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include "_head_meta.html" %}
+  <title>{{ app_name }} — {{ app_tagline }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+
+  <a class="lp-skip" href="#lp-main">Skip to content</a>
+
+  <header class="lp-nav" id="lp-nav">
+    <div class="lp-nav-inner">
+      <a class="lp-brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='img/logo-mark.svg') }}" alt="" class="lp-brand-mark" width="28" height="28">
+        <span>{{ app_name }}</span>
+      </a>
+
+      <nav class="lp-nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#providers">AI providers</a>
+      </nav>
+
+      <div class="lp-nav-actions">
+        <a class="lp-link-btn" href="{{ url_for('login') }}">Log in</a>
+        <a class="lp-btn lp-btn-primary" href="{{ url_for('register') }}">Get started</a>
+      </div>
+
+      <button class="lp-nav-toggle" id="lpNavToggle" aria-expanded="false" aria-controls="lpMobileMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="lp-mobile-menu" id="lpMobileMenu">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#providers">AI providers</a>
+      <hr>
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a class="lp-btn lp-btn-primary" href="{{ url_for('register') }}">Get started</a>
+    </div>
+  </header>
+
+  <main id="lp-main">
+    <!-- ===================== HERO ===================== -->
+    <section class="lp-hero">
+      <div class="lp-noise" aria-hidden="true"></div>
+      <div class="lp-hero-inner">
+        <div class="lp-hero-copy">
+
+          <!-- Signature motif: three dots drawn in sequence, echoing the brand mark -->
+          <div class="lp-signature" aria-hidden="true">
+            <svg width="52" height="14" viewBox="0 0 52 14" fill="none">
+              <path class="lp-signature-line" d="M4 10 L26 4 L48 10" stroke="#B8721E" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="4" cy="10" r="3" fill="#EAA23F"/>
+              <circle cx="26" cy="4" r="2.4" fill="#F8D48A"/>
+              <circle cx="48" cy="10" r="2" fill="#FBEBC3"/>
+            </svg>
+          </div>
+
+          <div class="lp-eyebrow-row">
+            <p class="lp-eyebrow">AI chat, organized</p>
+            <span class="lp-eyebrow-rule" aria-hidden="true"></span>
+          </div>
+
+          <h1>Talk it through.<br>{{ app_name }} keeps it organized.</h1>
+          <p class="lp-hero-sub">
+            Every conversation saved and easy to find again, long threads
+            summarized in one click, and a follow-up question suggested
+            after every reply. Pick your own AI provider, personalize your
+            logo and theme, and track your own usage on a built-in
+            dashboard — all running on infrastructure you control end to end.
+          </p>
+          <div class="lp-hero-actions">
+            <a class="lp-btn lp-btn-primary lp-btn-lg" href="{{ url_for('register') }}">
+              Start chatting free
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="lp-btn lp-btn-ghost lp-btn-lg" href="#how">See how it works</a>
+          </div>
+          <p class="lp-hero-meta">No credit card. Runs on Groq, OpenAI, or Gemini — your call.</p>
+        </div>
+
+        <div class="lp-hero-demo" aria-hidden="true">
+          <div class="lp-demo-card">
+            <div class="lp-demo-titlebar">
+              <span class="lp-demo-dot"></span><span class="lp-demo-dot"></span><span class="lp-demo-dot"></span>
+              <span class="lp-demo-titlebar-label">Weekend trip planning</span>
+            </div>
+            <div class="lp-demo-body">
+              <div class="lp-demo-row lp-demo-row-user">
+                <div class="lp-demo-bubble lp-demo-bubble-user">
+                  Help me plan a 3-day trip without overspending
+                </div>
+              </div>
+              <div class="lp-demo-row lp-demo-row-typing">
+                <span class="lp-demo-avatar"><img src="{{ url_for('static', filename='img/logo-mark.svg') }}" alt=""></span>
+                <div class="lp-demo-typing"><i></i><i></i><i></i></div>
+              </div>
+              <div class="lp-demo-row lp-demo-row-assistant">
+                <span class="lp-demo-avatar"><img src="{{ url_for('static', filename='img/logo-mark.svg') }}" alt=""></span>
+                <div class="lp-demo-bubble lp-demo-bubble-assistant">
+                  Here's a quick breakdown: set a total budget, pick two
+                  spots within a short drive, and book the midweek rate.
+                </div>
+              </div>
+              <div class="lp-demo-row lp-demo-row-chip">
+                <span class="lp-demo-avatar-spacer"></span>
+                <button class="lp-demo-chip" type="button" tabindex="-1">Turn this into a checklist →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STATS ===================== -->
+    <section class="lp-stats">
+      <div class="lp-stats-inner">
+        <div>
+          <span class="lp-stat-num" data-count="3">0</span>
+          <span class="lp-stat-label">AI providers to choose from</span>
+        </div>
+        <div>
+          <span class="lp-stat-num">∞</span>
+          <span class="lp-stat-label">Conversations, saved and searchable</span>
+        </div>
+        <div>
+          <span class="lp-stat-num" data-count="100" data-suffix="%">0%</span>
+          <span class="lp-stat-label">Self-hosted, yours to control</span>
+        </div>
+        <div>
+          <span class="lp-stat-num">1-click</span>
+          <span class="lp-stat-label">Summaries for long threads</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="lp-steps" id="how">
+      <div class="lp-section-inner">
+        <ol class="lp-steps-list">
+          <li>
+            <span class="lp-step-num">01</span>
+            <h3>Create a free account</h3>
+            <p>Takes a few seconds — just a name, email, and password.</p>
+          </li>
+          <li>
+            <span class="lp-step-num">02</span>
+            <h3>Ask anything</h3>
+            <p>Start a conversation and get a real answer from the AI model your account is configured to use.</p>
+          </li>
+          <li>
+            <span class="lp-step-num">03</span>
+            <h3>Stay organized</h3>
+            <p>Every thread is saved, renameable, and summarizable — pick up exactly where you left off.</p>
+          </li>
+        </ol>
+      </div>
+      <hr class="lp-hairline">
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="lp-features" id="features">
+      <div class="lp-section-inner">
+        <p class="lp-eyebrow lp-eyebrow-center">Why {{ app_name }}</p>
+        <h2 class="lp-section-title">Built around how real conversations actually go</h2>
+
+        <div class="lp-feature-grid">
+          <div class="lp-feature-card">
+            <span class="lp-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 3 8l9 5 9-5-9-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Every thread, kept straight</h3>
+            <p>Start as many conversations as you need. Rename them, revisit them, delete the ones you don't — nothing lives in one endless scroll.</p>
+          </div>
+
+          <div class="lp-feature-card">
+            <span class="lp-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m17 15 3 3 3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Long chat? One-click summary</h3>
+            <p>When a conversation runs long, ask {{ app_name }} to summarize it instead of scrolling back through everything you said.</p>
+          </div>
+
+          <div class="lp-feature-card">
+            <span class="lp-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="17" r="3.2" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="8" r="2.1" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="17" r="1.4" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <h3>Never stare at a blank reply box</h3>
+            <p>After every answer, {{ app_name }} suggests a follow-up question — tap one to keep the conversation moving.</p>
+          </div>
+
+          <div class="lp-feature-card">
+            <span class="lp-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 11A8 8 0 1 0 8.5 18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20 5v6h-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Not quite right? Regenerate it</h3>
+            <p>Ask for a fresh answer, copy it in a tap, or leave a quick thumbs up or down — small controls that add up.</p>
+          </div>
+
+          <div class="lp-feature-card">
+            <span class="lp-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Make it yours</h3>
+            <p>Upload your own logo, pick light or dark (or match your system), and update your name and password — all from one Settings page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROVIDERS ===================== -->
+    <section class="lp-providers" id="providers">
+      <div class="lp-section-inner lp-providers-inner">
+        <div class="lp-providers-copy">
+          <p class="lp-eyebrow">Pick the AI underneath</p>
+          <h2 class="lp-section-title">{{ app_name }} speaks Groq, OpenAI, and Gemini fluently</h2>
+          <p>Switch providers with one line of config — your conversation history doesn't skip a beat either way.</p>
+        </div>
+        <ul class="lp-provider-chips">
+          <li>Groq</li>
+          <li>OpenAI</li>
+          <li>Google Gemini</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== DASHBOARD TEASER ===================== -->
+    <section class="lp-dash">
+      <div class="lp-section-inner lp-dash-inner">
+        <div class="lp-dash-copy">
+          <p class="lp-eyebrow">Built in reporting</p>
+          <h2 class="lp-section-title">See your own patterns</h2>
+          <p>
+            Every account includes a lightweight dashboard: how many
+            conversations you've started, how many messages you've sent,
+            and your activity over the last 7 days.
+          </p>
+          <a class="lp-btn lp-btn-outline-light" href="{{ url_for('register') }}">Create your dashboard</a>
+        </div>
+        <div class="lp-dash-chart" aria-hidden="true">
+          <svg viewBox="0 0 320 180" width="100%" height="auto">
+            <line x1="0" y1="150" x2="320" y2="150" stroke="rgba(244,246,244,0.14)" stroke-width="1"/>
+            <line x1="0" y1="100" x2="320" y2="100" stroke="rgba(244,246,244,0.08)" stroke-width="1"/>
+            <line x1="0" y1="50" x2="320" y2="50" stroke="rgba(244,246,244,0.08)" stroke-width="1"/>
+            <g fill="url(#lpBarGrad)">
+              <rect x="12"  y="96"  width="28" height="54" rx="4"/>
+              <rect x="56"  y="120" width="28" height="30" rx="4"/>
+              <rect x="100" y="70"  width="28" height="80" rx="4"/>
+              <rect x="144" y="40"  width="28" height="110" rx="4"/>
+              <rect x="188" y="86"  width="28" height="64" rx="4"/>
+              <rect x="232" y="60"  width="28" height="90" rx="4"/>
+              <rect x="276" y="20"  width="28" height="130" rx="4"/>
+            </g>
+            <defs>
+              <linearGradient id="lpBarGrad" x1="0" y1="180" x2="0" y2="0">
+                <stop offset="0" stop-color="#B8721E"/>
+                <stop offset="1" stop-color="#FBEBC3"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <p class="lp-dash-chart-caption">Messages sent, last 7 days</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INSTALL ===================== -->
+    <section class="lp-install">
+      <div class="lp-section-inner lp-install-inner">
+        <div class="lp-install-devices" aria-hidden="true">
+          <svg class="lp-device-laptop" viewBox="0 0 220 150" width="220" height="150" fill="none">
+            <rect x="18" y="10" width="184" height="112" rx="8" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="30" y="22" width="160" height="88" rx="3" fill="currentColor" fill-opacity="0.08"/>
+            <path d="M4 134h212l-14 12H18l-14-12Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="110" cy="66" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="106" cy="63" r="1.6" fill="currentColor"/>
+            <circle cx="114" cy="66" r="1.1" fill="currentColor"/>
+            <circle cx="110" cy="70" r="0.8" fill="currentColor"/>
+          </svg>
+          <svg class="lp-device-phone" viewBox="0 0 100 190" width="100" height="190" fill="none">
+            <rect x="4" y="4" width="92" height="182" rx="16" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="14" y="18" width="72" height="140" rx="3" fill="currentColor" fill-opacity="0.08"/>
+            <circle cx="50" cy="172" r="6" stroke="currentColor" stroke-width="2"/>
+            <circle cx="46" cy="88" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="43" cy="85.5" r="1.1" fill="currentColor"/>
+            <circle cx="49" cy="88" r="0.8" fill="currentColor"/>
+            <circle cx="46" cy="91" r="0.6" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="lp-install-copy">
+          <p class="lp-eyebrow">Works everywhere you do</p>
+          <h2 class="lp-section-title">Install it. Skip the tab-hunting.</h2>
+          <p>
+            Add {{ app_name }} to your home screen on Android or your dock
+            on desktop, and it opens straight into your conversation —
+            no browser chrome, no digging through tabs to find it again.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FINAL CTA ===================== -->
+    <section class="lp-final-cta">
+      <div class="lp-section-inner lp-final-cta-inner">
+        <h2>Start your first conversation</h2>
+        <p>Free to run, yours to host — {{ app_name }} is a project you own end to end.</p>
+        <a class="lp-btn lp-btn-dark lp-btn-lg" href="{{ url_for('register') }}">
+          Create free account
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-section-inner lp-footer-inner">
+      <a class="lp-brand lp-brand-footer" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='img/logo-mark.svg') }}" alt="" width="22" height="22">
+        <span>{{ app_name }}</span>
+      </a>
+      <nav class="lp-footer-links" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a href="{{ url_for('register') }}">Sign up</a>
+      </nav>
+      <p class="lp-footer-meta">Built with Flask, MySQL, and the AI provider of your choice.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+</html>

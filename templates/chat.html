@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Chat - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="app-shell d-flex">
+
+  <!-- ============ SIDEBAR (desktop: static column | mobile: offcanvas) ============ -->
+  <nav class="sidebar d-none d-lg-flex flex-column">
+    {% include "_sidebar_content.html" %}
+  </nav>
+
+  <div class="offcanvas offcanvas-start sidebar-offcanvas d-lg-none" tabindex="-1" id="sidebarOffcanvas">
+    <div class="offcanvas-header">
+      <span class="fw-bold">Menu</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-0 d-flex flex-column">
+      {% include "_sidebar_content.html" %}
+    </div>
+  </div>
+
+  <!-- ============ MAIN CHAT AREA ============ -->
+  <main class="chat-main d-flex flex-column flex-grow-1">
+
+    <!-- Top bar -->
+    <header class="chat-topbar d-flex align-items-center justify-content-between px-3">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+          {{ icon('list') }}
+        </button>
+        <span class="fw-semibold" id="currentConversationTitle">New Chat</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-secondary" id="summarizeBtn" title="AI summary of this conversation" disabled>
+          {{ icon('stars') }} <span class="d-none d-sm-inline">Summarize</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div class="chat-messages flex-grow-1" id="chatMessages">
+      <div class="empty-state text-center text-muted" id="emptyState">
+        <img src="{{ url_for('static', filename='img/logo-mark.svg') }}" alt="" class="empty-state-mark">
+        <p class="mt-2 mb-0">Ask me anything to get started.</p>
+      </div>
+    </div>
+
+    <!-- AI suggestions -->
+    <div class="px-3" id="suggestionsWrapper" style="display:none;">
+      <div class="suggestions-box" id="suggestionsBox"></div>
+    </div>
+
+    <!-- Composer -->
+    <form id="chatForm" class="chat-composer d-flex align-items-end gap-2 px-3">
+      <textarea id="messageInput" class="form-control" rows="1" placeholder="Type your message..." required></textarea>
+      <button type="submit" class="btn btn-primary send-btn" id="sendBtn">
+        {{ icon('send-fill') }}
+      </button>
+    </form>
+  </main>
+</div>
+
+<!-- Rename modal -->
+<div class="modal fade" id="renameModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Rename Chat</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="renameInput" class="form-control" maxlength="200">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="renameSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete-conversation confirm modal (not a native confirm() dialog -
+     those are unreliable inside installed/standalone mobile PWAs) -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Delete Conversation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Delete this conversation? This cannot be undone.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-outline-danger" id="deleteConfirmBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary modal -->
+<div class="modal fade" id="summaryModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ icon('stars') }} AI Summary</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="summaryModalBody">
+        Generating summary...
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.ACTIVE_CONVERSATION_ID = {{ active_conversation_id or "null" }};
+  window.ASSISTANT_AVATAR_SRC = "{{ url_for('static', filename='img/logo-mark.svg') }}";
+  window.USER_AVATAR_SRC = "{{ url_for('static', filename=user_logo) if user_logo else url_for('static', filename='img/default-avatar.svg') }}";
+</script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

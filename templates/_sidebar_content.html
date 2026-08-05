@@ -1,0 +1,51 @@
+<div class="sidebar-header d-flex align-items-center gap-2 px-3 py-3">
+  {% if user_logo %}
+    <img src="{{ url_for('static', filename=user_logo) }}" alt="" class="sidebar-logo"
+         onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/logo-mark.svg') }}';">
+  {% else %}
+    <img src="{{ url_for('static', filename='img/logo-mark.svg') }}" alt="" class="sidebar-logo">
+  {% endif %}
+  <span class="fw-bold">{{ app_name }}</span>
+</div>
+
+<div class="px-3 pb-2">
+  <button class="btn btn-primary w-100" id="newChatBtn">
+    {{ icon('plus-lg') }} New chat
+  </button>
+</div>
+
+<div class="sidebar-list flex-grow-1" id="conversationList">
+  {% for conv in conversations %}
+    <div class="conversation-item d-flex align-items-center justify-content-between px-3 py-2 {% if conv.id == active_conversation_id %}active{% endif %}"
+         data-id="{{ conv.id }}" data-title="{{ conv.title }}">
+      <span class="conv-title text-truncate" title="{{ conv.title }}">
+        {{ icon('chat-left-text', 'me-1') }}{{ conv.title }}
+      </span>
+      <div class="conv-actions">
+        <button class="btn btn-sm btn-link text-muted p-0 me-2 rename-btn" title="Rename">{{ icon('pencil') }}</button>
+        <button class="btn btn-sm btn-link text-danger p-0 delete-btn" title="Delete">{{ icon('trash') }}</button>
+      </div>
+    </div>
+  {% else %}
+    <p class="text-muted small px-3">No conversations yet.</p>
+  {% endfor %}
+</div>
+
+<div class="sidebar-footer px-3 py-3">
+  <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary w-100 mb-2">
+    {{ icon('bar-chart-line') }} Dashboard
+  </a>
+  <a href="{{ url_for('settings_page') }}" class="btn btn-outline-secondary w-100 mb-2">
+    {{ icon('gear') }} Settings
+  </a>
+  <div class="d-flex align-items-center justify-content-between">
+    <span class="small text-muted text-truncate">{{ user_name or '' }}</span>
+    <form action="{{ url_for('logout') }}" method="post" class="m-0"
+      onsubmit="return confirm('Are you sure you want to log out?');">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="btn btn-sm btn-outline-danger" title="Log out">
+    {{ icon('box-arrow-right') }}
+  </button>
+  </form>
+  </div>
+</div>
