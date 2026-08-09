@@ -45,7 +45,7 @@ below is built with what was already in the stack.
 ## Project Structure
 
 ```
-ai-chatbot/
+sage-ai/
 ├── app.py                    # Flask app: routes (auth, CRUD, chat, analytics)
 ├── config.py                 # Loads settings from .env (incl. APP_NAME)
 ├── db.py                     # MySQL connection helper
