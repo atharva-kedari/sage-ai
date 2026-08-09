@@ -7,6 +7,17 @@ Rebranded from the original "AI Chatbot" starter to **Sage** — change it back
 (or to anything else) in one place: `APP_NAME` / `APP_TAGLINE` in `config.py`
 or `.env`. Every template reads from that single source.
 
+## Screenshots
+
+   **Landing Page**
+   ![Landing Page](static/img/readme/landing.png)
+
+   **Chat Interface**
+   ![Chat Interface](static/img/readme/chat.png)
+
+   **Analytics Dashboard**
+   ![Analytics Dashboard](static/img/readme/dashboard.png)
+
 ## Tech Stack
 
 | Layer          | Technology                                   |
