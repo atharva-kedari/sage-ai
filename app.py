@@ -144,7 +144,7 @@ def set_security_headers(response):
         "script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; "
         "style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com 'unsafe-inline'; "
         "font-src 'self' https://fonts.gstatic.com; "
-        "img-src 'self' data:; "
+        "img-src 'self' data: blob:; "
         "connect-src 'self'; "
         "object-src 'none'; "
         "base-uri 'self'; "
@@ -246,7 +246,7 @@ def update_profile():
     if logo_file and logo_file.filename:
         ext = logo_file.filename.rsplit(".", 1)[-1].lower()
         if ext not in Config.ALLOWED_LOGO_EXTENSIONS:
-            return fail("Logo must be a PNG, JPG, SVG, or WEBP file.")
+            return fail("Logo must be a PNG, JPG, or WEBP file.")
 
         head = logo_file.stream.read(64)
         logo_file.stream.seek(0)

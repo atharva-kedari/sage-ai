@@ -491,7 +491,7 @@ newChatBtns.forEach((btn) => btn.addEventListener("click", startNewChat));
 function attachConversationItemEvents(item) {
   const id = parseInt(item.dataset.id);
 
-  item.querySelector(".conv-title").addEventListener("click", () => loadConversation(id));
+  item.addEventListener("click", () => loadConversation(id));
 
   const renameBtn = item.querySelector(".rename-btn");
   renameBtn.addEventListener("click", (e) => {
