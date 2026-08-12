@@ -95,7 +95,7 @@ sage-ai/
 ## Setup Instructions (VS Code)
 
 ### 1. Open the folder
-Open the `ai-chatbot` folder in VS Code.
+Open the `sage-ai` folder in VS Code.
 
 ### 2. Create a virtual environment
 ```bash
@@ -200,7 +200,7 @@ Old ones should be treated as burned.
    ```
    Copy the output into `SECRET_KEY` in your host's environment variables.
 
-2.2. **Set environment variables on your host** (Render, Railway, Fly.io, a VPS,
+2. **Set environment variables on your host** (Render, Railway, Fly.io, a VPS,
    etc.) — same names as `.env.example`, but with real values:
    `SECRET_KEY`, `FLASK_DEBUG=False`, `DB_HOST`, `DB_PORT`, `DB_USER`,
    `DB_PASSWORD`, `DB_NAME`, `AI_PROVIDER`, `RATELIMIT_STORAGE_URI`, and the
@@ -211,8 +211,10 @@ Old ones should be treated as burned.
    back to `memory://`, which keeps a separate rate-limit counter *per
    gunicorn worker* — with `--workers 3` (see step 5), your "10 attempts/
    min" login limit silently becomes closer to 30, since each worker counts
-   independently. Point it at Redis instead, e.g.
-   `RATELIMIT_STORAGE_URI=redis://<host>:6379/0`.
+   Point it at Redis instead, e.g.
+  `RATELIMIT_STORAGE_URI=redis://<host>:6379/0` for a plain (non-TLS) Redis
+  server, or `rediss://<host>:6379/0` (note the double-S) if your provider
+  requires TLS — Upstash and most managed Redis hosts do.
 
 3. **Create the database schema** by running `database/schema.sql` against
    your production MySQL instance.
