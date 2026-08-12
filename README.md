@@ -7,6 +7,8 @@ Rebranded from the original "AI Chatbot" starter to **Sage** — change it back
 (or to anything else) in one place: `APP_NAME` / `APP_TAGLINE` in `config.py`
 or `.env`. Every template reads from that single source.
 
+**Live demo:** https://sage-ai-q8nu.onrender.com
+
 ## Screenshots
 
    **Landing Page**
